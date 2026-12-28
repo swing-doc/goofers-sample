@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monday Goofers sample site</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Working prototype of a golf group website. Golfers pick their name, tap I'm In or I'm Out for a round, and see tee times, scores and handicap. New golfers can ask to join. An organizer desk handles sign-ups, waitlist, tee sheets, score entry, golfers, paid dues and the season schedule. Golf course photos, deep green with large buttons. Also: golf league manager, tee sheet maker, handicap tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a13);--ink:light-dark(#14231a,#eef5ef);--dim:light-dark(#4b5c51,#a9bbae);--line:light-dark(#d3ddd5,#2e4035);--soft:light-dark(#edf5ea,#18271d);--green:light-dark(#17693a,#5cc483);--on:light-dark(#fff,#08150c);--red:light-dark(#c22a22,#ff8a7e);--deep:#124d2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:32px}h3{font-size:24px}p{margin:0}a{color:var(--green)}
+.w{max-width:1160px;margin:auto;padding-inline:16px}.dim{color:var(--dim)}.sm{font-size:16px}.num{font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;min-height:48px;border-radius:8px;border:2px solid var(--line);background:var(--bg);padding:6px 14px;max-width:100%}
+input,select{width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--green);border-color:var(--green);color:var(--on)}.stop{color:var(--red);border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}.tabs [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tag{font-weight:700;font-size:16px}.in{color:var(--green)}.out{color:var(--red)}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:15px;color:var(--dim);font-weight:600}td,th{padding:8px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:10px}
+.logo{font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:8px}nav a[aria-current]{background:#fff;color:#124d2c}
+#shut{background:#b3221b;color:#fff;font-weight:700;padding-block:14px}#shut:empty{display:none}
+main{min-height:60vh;padding-bottom:56px}
+</style>
+<p style="background:#f5d13d;color:#1c1a05;text-align:center;font-size:16px;font-weight:600;padding:8px 16px">Sample only, not the official Goofers site. Nothing you tap or type here is sent to anyone. <a style="color:#1c1a05" href="https://jfjonesny.wixsite.com/mondaygoofers">Go to the real site</a></p>
+<header><div class="w"><a class="logo" href="#play">Monday Goofers</a><nav id="nav"><a href="#play">Play</a><a href="#tee-times">Tee times</a><a href="#scores">Scores</a><a href="#club">Club</a></nav></div></header>
+<div id="shut"></div>
+<style>
+.hero{position:relative;background:var(--deep);overflow:hidden}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+.top{background:linear-gradient(#0a2b1833,#0a2b18d9),url(fairway.jpg) 50% 45%/cover #124d2c;color:#fff;padding-top:clamp(90px,14vw,170px);padding-bottom:20px}.top h1,.top p{text-shadow:0 1px 8px #0009}
+.hero .w{position:relative;padding-block:48px}.card{background:var(--bg);border-radius:14px;padding:24px;max-width:500px;box-shadow:0 10px 34px #0006}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:16px}.big button{min-height:72px;font-size:24px;font-weight:700}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-block:12px 6px}.bar i{display:block;height:100%;background:var(--green)}
+.facts{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:600;margin-top:6px}
+@media(max-width:700px){.hero .w{padding-top:170px;padding-bottom:20px}.hero>img{height:300px;object-position:78% 40%}.hero{background:var(--bg)}.card{padding:18px;max-width:none}}
+.ev{display:grid;grid-template-columns:92px 1fr auto;gap:8px 18px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.ev time{font:700 25px/1 "Barlow Condensed","Arial Narrow",sans-serif}.ev time small{display:block;font:500 16px Barlow,Arial;color:var(--dim);margin-top:3px}
+.ev strong{font-size:20px}@media(max-width:640px){.ev{grid-template-columns:76px 1fr}.ev .row{grid-column:1/-1}.ev .row button{flex:1}}
+.names{columns:200px;column-gap:28px;padding:0;margin:10px 0;list-style:none}.names li{padding-block:4px;break-inside:avoid}
+summary{cursor:pointer;font-weight:600;padding-block:10px}
+.tee{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}.g{border:2px solid var(--line);border-radius:10px;overflow:hidden}.g.me{border-color:var(--green)}
+.g h3{background:var(--soft);padding:10px 14px;display:flex;justify-content:space-between}.g div,.g button{display:flex;width:100%;justify-content:space-between;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 14px;min-height:46px;font-weight:500;text-align:left}
+.g button[aria-pressed=true]{background:#f5d13d;color:#1c1a05}.g b{color:var(--green)}
+.mine{background:var(--deep);color:#fff;border-radius:14px;padding:22px;margin-bottom:24px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px}
+.cols{display:flex;align-items:flex-end;gap:5px;height:190px;margin-top:16px}.cols div{flex:1;text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.cols i{display:block;background:var(--line);border-radius:4px 4px 0 0;margin-top:3px}.cols .c i{background:var(--green)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:8px;font-weight:600;text-decoration:none}.joinbar{background:var(--soft);border-radius:12px;padding:14px 18px;margin-block:20px 6px}
+.paid,.owe{display:inline-block;font-size:16px;font-weight:600;margin-top:4px}.paid{color:var(--green)}.owe{color:var(--red)}@media(max-width:560px){.dues{flex-wrap:wrap}.dues>span{flex:1 0 100%}.dues button{flex:1}}
+.steps{padding-left:24px;margin:12px 0}.steps li{margin-bottom:10px}
+.key{font:700 76px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.band{background:var(--soft);padding-block:24px;margin-bottom:24px}.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-block:18px}.four>div>b{display:block;font:700 44px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.p{display:flex;align-items:center;gap:8px;padding-block:5px;border-bottom:1px solid var(--line)}.p span{flex:1}.p button{min-height:44px;padding:4px 12px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;background:var(--soft);padding:18px;border-radius:12px;margin-bottom:20px}label{font-weight:600;font-size:16px}
+td input{width:84px;text-align:right}.rules li{margin-bottom:10px}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:520px;background:#14231a;color:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:2px solid #fff}#toast[hidden]{display:none}#toast button{flex:none;background:#fff;color:#14231a}
+footer{background:var(--deep);color:#fff;padding-block:24px}footer a{color:#fff}footer button{background:none;border-color:#ffffff80}
+dialog{border:0;border-radius:14px;width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink);padding:20px}dialog::backdrop{background:#0009}#plist{max-height:45vh;overflow:auto;margin-top:10px}#plist button{width:100%;text-align:left;margin-top:6px}
+</style>
+<main id="main"></main>
+<footer><div class="w row sp"><p class="sm">Prototype. The schedule, courses, prices, rules and photos come from the current site.<br>Golfer names, sign-ups, scores and handicaps are samples.</p><div class="row"><a href="#organizer">Organizer desk</a><button data-a="reset">Reset samples</button></div></div></footer>
+<dialog id="who" aria-labelledby="wt"><h2 id="wt">Who's playing?</h2><p class="dim">Pick your name once. This phone remembers it.</p><input id="wq" placeholder="Type your name" aria-label="Type your name" autocomplete="off"><div id="plist"></div><p style="margin-top:14px">New here? <a href="#join">Join the group</a></p></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// year|month-day|course|time|start|limit|price
+const RAW=`2026
+8-17|Whispering Pines|8:30|SG|68|45
+8-20|River Hills|7:45|DT|52|46
+8-24|Hackler|8:30|SG|68|50
+8-27|Wachesaw East|7:15|DT|52|47
+8-31|World Tour|7:30|DT|68|55
+9-3|Eagle Nest|8:00|SG|52|48
+9-7|Arrowhead|7:21|DT|68|45
+9-10|Eagle Nest|9:30|SG|52|
+9-14|Whispering Pines|8:01|DT|68|45
+9-17|International|8:00|DT|52|50
+9-21|Hackler|8:30|SG|68|55
+9-24|Prestwick|7:50|DT|52|60
+9-28|Litchfield|7:45|DT|68|48
+10-1|Tradition|8:00|DT|52|51
+10-5|Burning Ridge|8:00|DT|68|48
+10-8|MBN West|7:45|DT|52|48
+10-12|Indigo Creek|8:00|DT|56|45
+10-15|Wachesaw East|7:45|DT|52|52
+10-19|Whispering Pines|8:30|SG|68|45
+10-22|River Hills|8:00|DT|52|54
+10-26|Beachwood|8:30|SG|68|48
+10-29|Azalea Sands|7:30|ST|52|42
+11-2|River Club|7:45|DT|68|51
+11-5|Prestwick|7:50|DT|52|60
+11-9|Arrowhead|7:21|DT|68|45
+11-12|Aberdeen|8:00|DT|52|49
+11-16|Whispering Pines|8:30|SG|68|45
+11-19|Eagle Nest|9:30|SG|52|
+11-23|Hackler|8:30|SG|68|47
+11-30|TPC Myrtle Beach|8:30|DT|68|57
+12-3|International|9:16|DT|52|46
+12-7|World Tour|9:00|DT|68|53
+12-10|MBN North|8:30|DT|52|55
+12-14|Hackler|8:30|SG|68|45
+12-17|Grand Dunes|7:54|DT|52|57
+12-21|Whispering Pines|8:30|SG|68|45
+12-24|Myrtlewood Palmetto|8:00|ST|52|45
+12-28|Prestwick|8:30|DT|68|50
+12-31|Willbrook|9:00|DT|52|44
+2027
+1-4|Hackler|9:00|SG|68|
+1-7|Arrowhead|8:06|DT|56|
+1-11|Moorland|9:00|DT|68|
+1-14|Aberdeen|8:00|ST|56|
+1-18|Whispering Pines|8:28|SG|68|
+1-21|Grand Dunes|9:36|DT|56|
+1-25|International|9:00|DT|68|
+1-28|MBN North|9:42|DT|56|
+2-1|Hackler|9:00|SG|68|
+2-4|Pine Lakes|9:00|ST|56|
+2-8|Beachwood|7:00|SG|68|
+2-11|World Tour|9:00|DT|56|
+2-15|Whispering Pines|8:28|SG|68|
+2-18|MBN South|8:30|DT|56|
+2-22|Wachesaw East|9:00|DT|68|
+2-25|Myrtlewood Palmetto|8:00|ST|56|
+3-1|Heathland|8:36|DT|68|
+3-4|Willbrook|7:45|DT|56|
+3-8|Hackler|8:30|SG|68|
+3-11|Litchfield|7:45|DT|56|
+3-15|Whispering Pines|8:28|SG|68|
+3-18|Tradition|8:00|DT|56|
+3-22|Wachesaw East|7:45|DT|68|
+3-25|MBN West|8:38|DT|56|
+3-29|Arrowhead|7:21|DT|68|
+4-1|Aberdeen|8:00|DT|56|
+4-5|Hackler|8:30|SG|68|
+4-8|Founders|7:30|ST|56|
+4-12|River Club|7:53|DT|68|
+4-15|River Hills|8:00|DT|56|
+4-19|Whispering Pines|8:28|SG|68|
+5-6|Tradition|8:46|DT|56|55
+5-10|Founders|7:30|ST|68|51
+5-13|Burning Ridge|8:00|DT|56|52
+5-17|Whispering Pines|8:28|SG|68|45
+5-20|Aberdeen|8:00|DT|56|51
+5-24|Beachwood|6:45|SG|56|47
+5-27|Shaftesbury Glen|8:00|DT|56|55
+5-31|International|8:01|DT|68|50
+6-3|River Club|7:45|DT|56|55
+6-7|Hackler|8:30|SG|68|47
+6-10|Shaftesbury Glen|8:00|DT|56|49
+6-14|Whispering Pines|8:28|SG|68|45
+6-17|Tradition|7:30|DT|56|55
+6-21|Arrowhead|7:21|DT|68|45
+6-24|Wild Wing|8:09|ST|56|54
+6-28|Heathland|8:04|DT|68|44
+7-1|Pine Lakes||DT|56|48
+7-5|MBN North|7:30|DT|68|74
+7-8|Long Bay|7:30|DT|56|49
+7-12|International|8:09|DT|68|47
+7-15|||DT|56|
+7-19|Whispering Pines|8:28|SG|68|45
+7-22|Pine Lakes||DT|56|48
+7-26|Beachwood|7:00|SG|68|46
+7-29|Willbrook|7:45|DT|56|54
+8-2|Myrtlewood Pine Hills|7:30|DT|68|54
+8-5|Arrowhead|7:21|DT|56|45
+8-9|Hackler|8:30|SG|68|47
+8-12|MBN West|7:30|DT|56|45
+8-16|Whispering Pines|8:28|SG|68|45
+8-19|World Tour|7:30|DT|56|59
+8-23|Heritage|8:28|DT|68|44
+9-9|River Club|7:45|DT|56|50
+9-13|Prestwick|7:50|DT|68|60
+9-16|Tradition|7:45|DT|56|55
+9-20|Whispering Pines|8:28|SG|68|
+9-23|MBN South|7:45|DT|56|52
+9-27|Founders|7:45|DT|68|51
+9-30|Arrowhead|7:21|DT|56|47
+10-4|Hackler|8:30|SG|68|55
+10-7|River Hills|8:00|DT|56|59
+10-11|||DT|68|
+10-14|Burning Ridge|8:00|DT|56|52
+10-18|Whispering Pines|8:28|SG|68|
+10-21|Litchfield|7:45|DT|56|52
+10-25|Long Bay|8:00|DT|68|59
+10-28|MBN West|7:45|DT|56|52
+11-1|Hackler|8:30|SG|68|48
+11-4|Aberdeen|8:00|DT|56|51
+11-8|River Hills|8:00|DT|68|59
+11-11|River Club|7:45|DT|56|55
+11-15|Whispering Pines|8:28|SG|68|
+11-18|Shaftesbury Glen|8:00|DT|56|54
+11-22|Myrtlewood Palmetto|7:30|ST|68|49
+11-25|World Tour|8:00|DT|56|55
+11-29|Wachesaw East|8:15|DT|68|49
+12-2|MBN North|8:30|DT|56|59
+12-6|Prestwick|8:00|DT|68|48
+12-9|Arrowhead|8:06|DT|56|45
+12-13|||DT|68|
+12-16|Willbrook|9:00|DT|56|49
+12-20|Whispering Pines|8:28|SG|68|
+12-23|Pawleys Plantation|9:54|ST|56|59
+12-27|Myrtlewood Pine Hills|8:00|ST|68|49`;
+const FIRST='Walt Hank Stan Ray Gene Al Vern Lou Carl Norm Ed Russ Marty Dale Hal Sid Bert Clyde Roy Earl'.split(' '),LAST='Hensley Barlowe Tuttle Prentiss Mackey Dunleavy Ostrow Fairchild Kemper Lindqvist Rooker Vance Whitlow Zeller Ashby Corrigan Delmar Eastman Garvey'.split(' ');
+const rnd=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296};
+const START={SG:'Shotgun start',DT:'Holes 1 and 10',ST:'Hole 1 only'};
+const D=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=(s,o)=>D(s).toLocaleDateString('en-US',o),day=s=>fmt(s,{weekday:'long'}),md=s=>fmt(s,{month:'short',day:'numeric'}),full=s=>fmt(s,{weekday:'long',month:'long',day:'numeric'});
+const clock=(t,add=0)=>{if(!t)return'Time to come';let[h,m]=t.split(':').map(Number);m+=h*60+add;h=Math.floor(m/60)%24;return(h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const over=e=>{const d=D(e.d),n=new Date();d.setHours((parseInt(e.t)||8)+5);return d<n};
+let S,U={s:'me',d:'signups',f:'All',n:8},undo=null,tt;
+
+function seed(){
+  let y;const evs=[];for(const l of RAW.split('\n')){if(!l.includes('|')){y=l;continue}const[a,c,t,k,n,p]=l.split('|'),[m,d]=a.split('-'),id=y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');evs.push({id,d:id,c,t,k,n:+n,p,note:id==='2027-01-04'?'Holiday party after golf, 1 to 3 PM':''})}
+  const mem=[];for(let i=0;i<76;i++){const name=FIRST[i%20]+' '+LAST[(i*7+Math.floor(i/20))%19],r=rnd('h'+i);mem.push({id:'m'+i,name,email:name.toLowerCase().replace(' ','.')+'@example.com',phone:'843-555-01'+String(i).padStart(2,'0'),h:Math.round((i?3+r*27:17)*10)/10,p:i?.3+rnd('p'+i)*.6:.9})}
+  const s={me:'m0',mem,evs,ev:{},sc:{},dr:{}},past=evs.filter(over),last=past.pop();
+  const score=(m,e)=>Math.round(72+m.h*1.1+rnd(m.id+e.id+'s')*13-4);
+  for(const e of past.slice(-26)){s.sc[e.id]={};mem.filter(m=>rnd(m.id+e.id)<m.p).slice(0,e.n).forEach(m=>s.sc[e.id][m.id]=score(m,e))}
+  if(last){s.dr[last.id]={};const go=mem.filter(m=>rnd(m.id+last.id)<m.p||m.id==='m0').slice(0,last.n);s.ev[last.id]={in:go.map(m=>[m.id,0]),out:[]};go.slice(0,-5).forEach(m=>s.dr[last.id][m.id]=m.id==='m0'?84:score(m,last))}
+  return s}
+const ev=e=>{if(S.ev[e.id])return S.ev[e.id];const o={in:[],out:[]},i=next().indexOf(e),rate=i===1?1:i===0?.86:Math.max(.12,.7-i*.05);
+  S.mem.forEach(m=>{if(m.id==='m0'||!m.p)return;if(i===1){if(rnd(m.id+e.id)<.95)o.in.push([m.id,0]);return}if(rnd(m.id+e.id+'a')<rate)rnd(m.id+e.id)<m.p?o.in.push([m.id,rnd(m.id+e.id+'g')>.96?1:0]):o.out.push(m.id)});
+  if(i===0)o.pub=true;return S.ev[e.id]=o};
+const next=()=>S.evs.filter(e=>!over(e)).sort((a,b)=>a.d<b.d?-1:1),E=id=>S.evs.find(e=>e.id===id),M=id=>S.mem.find(m=>m.id===id);
+const split=e=>{let c=0;const go=[],wait=[];for(const x of ev(e).in){if(!M(x[0]))continue;if(!wait.length&&c+1+x[1]<=e.n){c+=1+x[1];go.push(x)}else wait.push(x)}return{go,wait,c}};
+const stat=(e,id)=>{const s=split(e);return s.go.some(x=>x[0]===id)?'in':s.wait.some(x=>x[0]===id)?'wait':ev(e).out.includes(id)?'out':''};
+// handicap: best-of-last-20 method, standard course numbers for the sample
+const best=n=>n<5?[0,0]:n===5?[1,0]:n===6?[2,-1]:n<9?[2,0]:n<12?[3,0]:n<15?[4,0]:n<17?[5,0]:n<19?[6,0]:n<20?[7,0]:[8,0],dif=g=>(g-71)*113/125;
+const rounds=(id,before)=>Object.keys(S.sc).filter(k=>S.sc[k][id]&&E(k)&&(!before||E(k).d<before)).sort((a,b)=>E(a).d<E(b).d?-1:1).map(k=>({e:E(k),g:S.sc[k][id]}));
+const idx=(id,before)=>{const r=rounds(id,before).slice(-20),[n,a]=best(r.length);if(!n){const h=M(id)?.h;return h===''||h==null?null:h}return Math.round((r.map(x=>dif(x.g)).sort((x,y)=>x-y).slice(0,n).reduce((x,y)=>x+y,0)/n+a)*10)/10};
+const hcp=(id,before)=>{const i=idx(id,before);return i==null?null:Math.round(i*125/113-1)},nm=id=>esc(M(id)?.name||'Former member');
+
+const units=e=>split(e).go.map(([id,g])=>[id,...Array.from({length:g},(_,i)=>id+'+'+(i+1))]);
+function build(e,mixed){const u=units(e),n=u.flat().length,G=Math.ceil(n/4);if(!n)return[];const cap=Array.from({length:G},(_,i)=>Math.floor(n/G)+(i<n%G?1:0)),g=cap.map(()=>[]),h=x=>hcp(x[0])??20;
+  u.sort((a,b)=>h(a)-h(b));if(mixed)u.sort((a,b)=>b.length-a.length);
+  const left=[];for(const x of u){const o=g.map((v,i)=>i).filter(i=>cap[i]-g[i].length>=x.length);if(!o.length){left.push(...x);continue}const i=mixed?o.reduce((a,b)=>g[b].length<g[a].length?b:a):o[0];g[i].push(...x)}
+  for(const t of left)g[g.findIndex((v,i)=>v.length<cap[i])].push(t);return g.map(v=>[...v,null,null,null,null].slice(0,4))}
+function sheet(e){const o=ev(e);if(!o.tee)o.tee=build(e);const all=units(e).flat();o.tee=o.tee.map(g=>g.map(t=>all.includes(t)?t:null));const has=o.tee.flat();for(const t of all)if(!has.includes(t)){let g=o.tee.find(g=>g.includes(null));if(!g)o.tee.push(g=[null,null,null,null]);g[g.indexOf(null)]=t}return o.tee}
+const slot=(e,i)=>e.k==='SG'?['Hole '+(i%18+1)+(i>17?'B':''),clock(e.t)]:e.k==='DT'?['Hole '+(i%2?10:1),clock(e.t,Math.floor(i/2)*8)]:['Hole 1',clock(e.t,i*8)];
+const tn=t=>t.includes('+')?'Guest of '+nm(t.split('+')[0]):nm(t),th=t=>t.includes('+')?'':hcp(t)??'New';
+
+const SCENE='<img src="course.jpg" alt="Pond, bunker and fairway lined with pines and a live oak">',top=(t,p='')=>`<section class="top"><div class="w"><h1>${t}</h1>${p?'<p>'+p+'</p>':''}</div></section>`;
+const say=(e,s)=>s==='in'?'<span class="tag in">You\'re in</span>':s==='wait'?'<span class="tag out">On the waitlist</span>':s==='out'?'<span class="tag">You\'re out</span>':'';
+const btns=(e,id)=>{const s=stat(e,id),full=split(e).c>=e.n;return`<button data-a="in" data-x="${e.id}" class="${s==='in'||s==='wait'||!s?'go':''}" aria-pressed="${s==='in'||s==='wait'}">${s==='in'?'✓ I\'m In':s==='wait'?'✓ Waitlisted':full?'Join waitlist':'I\'m In'}</button><button data-a="out" data-x="${e.id}" class="stop" aria-pressed="${s==='out'}">${s==='out'?'✓ I\'m Out':'I\'m Out'}</button>`};
+const list=a=>`<ul class="names">${a.map(([id,g])=>`<li>${nm(id)}${g?' +'+g+' guest':''}</li>`).join('')}</ul>`;
+const V={
+play(){const n=next().filter(e=>e.c),e=n[0],me=S.me;if(!e)return'<div class="w"><h1>No rounds on the schedule</h1></div>';const s=split(e),st=stat(e,me),g=ev(e).in.find(x=>x[0]===me)?.[1]||0,r=n.slice(1).filter(x=>U.f==='All'||day(x.d)===U.f);
+ return`<section class="hero">${SCENE}<div class="w"><div class="card"><p class="dim">Next round, ${esc(full(e.d))}</p><h1>${esc(e.c)}</h1><p class="facts"><span>${clock(e.t)}</span><span>${START[e.k]}</span><span>${e.p?'$'+esc(e.p):'Price to come'}</span></p><div class="bar"><i style="width:${Math.min(100,s.c/e.n*100)}%"></i></div><p><b>${s.c>=e.n?'Full':e.n-s.c+' spots left'}</b> <span class="dim">of ${e.n}${s.wait.length?', '+s.wait.length+' waiting':''}</span></p><div class="big">${btns(e,me)}</div>${st==='in'||st==='wait'?`<div class="row sp"><span>Guests with you: <b>${g}</b></span><span class="row"><button data-a="guest" data-x="${e.id}" data-n="-1" aria-label="One fewer guest">−</button><button data-a="guest" data-x="${e.id}" data-n="1" aria-label="One more guest">+</button></span></div>`:''}<div class="row sp"><span>Signed in as <b>${nm(me)}</b><br>${badge(me)}</span><button data-a="who">Not you?</button></div></div></div></section>
+ <div class="w"><div class="row sp joinbar"><span><b>New to the Goofers?</b> We play Mondays and Thursdays around Myrtle Beach.</span><a class="btn go" href="#join">Join the group</a></div><details><summary>See who's playing ${esc(day(e.d))}</summary>${list(s.go)}${s.wait.length?'<h3>Waitlist</h3>'+list(s.wait):''}</details><div class="row sp" style="margin-top:20px"><h2>Coming up</h2><div class="row">${['All','Monday','Thursday'].map(f=>`<button data-a="set" data-k="f" data-x="${f}" aria-pressed="${U.f===f}" class="${U.f===f?'go':''}">${f}</button>`).join('')}</div></div>
+ ${r.slice(0,U.n).map(x=>{const q=split(x);return`<div class="ev"><time datetime="${x.d}">${md(x.d)}<small>${day(x.d)}</small></time><div><strong>${esc(x.c)}</strong> ${say(x,stat(x,me))}<p class="dim sm">${clock(x.t)}, ${x.p?'$'+esc(x.p):'price to come'}, ${q.c>=x.n?'full'+(q.wait.length?', '+q.wait.length+' waiting':''):x.n-q.c+' spots left'}${x.note?'<br>'+esc(x.note):''}</p></div><div class="row">${btns(x,me)}</div></div>`}).join('')}${r.length>U.n?`<p style="margin-top:18px"><button data-a="more">Show more rounds</button></p>`:''}</div>`},
+tee(){const e=next().find(x=>x.c);if(!e)return'';const o=ev(e),t=o.pub?sheet(e):[],mi=t.findIndex(g=>g.includes(S.me));
+ return`${top('Tee times',`${esc(e.c)}, ${esc(full(e.d))}. ${START[e.k]}.`)}<div class="w" style="padding-top:24px">${!o.pub?'<h2>Not posted yet</h2><p>Tee times show here as soon as the organizer posts them.</p>':(mi>=0?`<div class="mine"><p>${nm(S.me)}, you're off at</p><h1>${slot(e,mi)[1]}, ${slot(e,mi)[0].toLowerCase()}</h1><p>With ${t[mi].filter(x=>x&&x!==S.me).map(tn).join(', ')||'more golfers to come'}</p></div>`:`<div class="mine"><h2>You're not on this sheet</h2><p style="margin-block:8px 14px">Sign up and you'll be put in an open spot.</p><div class="row"><button class="go" data-a="in" data-x="${e.id}">${split(e).c>=e.n?'Join waitlist':"I'm In"}</button></div></div>`)+`<div class="tee">${t.map((g,i)=>`<section class="g ${i===mi?'me':''}"><h3><span>${slot(e,i)[0]}</span><span>${slot(e,i)[1]}</span></h3>${g.map(x=>`<div>${x?(x===S.me?`<b>${tn(x)}</b>`:`<span>${tn(x)}</span>`)+`<span class="num">${th(x)}</span>`:'<span class="dim">Open</span>'}</div>`).join('')}</section>`).join('')}</div>`}</div>`},
+scores(){const T={me:'My golf',res:'Round results',hc:'Handicap list'};return`${top('Scores')}<div class="w"><div class="tabs">${Object.entries(T).map(([k,v])=>`<button data-a="set" data-k="s" data-x="${k}" aria-pressed="${U.s===k}">${v}</button>`).join('')}</div>${this['s_'+U.s]()}</div>`},
+s_me(){const id=S.me,r=rounds(id),l=r.slice(-20),[n]=best(l.length),c=new Set(l.map((x,i)=>i).sort((a,b)=>l[a].g-l[b].g).slice(0,n)),i=idx(id),lo=Math.min(...l.map(x=>x.g),99)-8,hi=Math.max(...l.map(x=>x.g),lo+10);
+ return`<div class="row sp"><div><h2>${nm(id)}</h2>${badge(id)}${due(id).h?' <span class="paid">✓ Hole in one insurance</span>':''}</div><button data-a="who">Look up another golfer</button></div><div class="four" style="margin-block:18px 30px"><div><p class="key">${i??'New'}</p><p>Handicap index${hcp(id)!=null?', plays as <b>'+hcp(id)+'</b>':''}</p></div><div><p class="key">${r.length?Math.min(...r.map(x=>x.g)):'–'}</p><p>Best round of ${r.length} on file</p></div><div><p class="key">${r.length?(r.reduce((a,x)=>a+x.g,0)/r.length).toFixed(1):'–'}</p><p>Average score</p></div></div>
+ ${l.length?`<h3>Last ${l.length} rounds</h3><p class="dim">${n?'Green rounds count toward the handicap.':'Handicap starts after 5 rounds.'}</p><div class="cols">${l.slice(-14).map((x,j)=>`<div class="${c.has(j+Math.max(0,l.length-14))?'c':''}">${x.g}<i style="height:${20+(x.g-lo)/(hi-lo)*125}px"></i></div>`).join('')}</div><table style="margin-top:28px"><thead><tr><th>Date</th><th>Course</th><th class="n">Gross</th><th class="n">Net</th></tr></thead><tbody>${[...r].reverse().map(x=>{const h=hcp(id,x.e.d);return`<tr><td>${md(x.e.d)}</td><td>${esc(x.e.c)}</td><td class="n">${x.g}</td><td class="n">${h==null?'–':x.g-h}</td></tr>`}).join('')}</tbody></table>`:'<p>No scores on file yet.</p>'}`},
+s_res(){const p=Object.keys(S.sc).filter(E).sort().reverse(),k=p.includes(U.r)?U.r:p[0];if(!k)return'<p>No results yet.</p>';const e=E(k),a=Object.entries(S.sc[k]).map(([id,g])=>({id,g,h:hcp(id,e.d)}));const F=[['A flight','14 and under',h=>h<=14],['B flight','15 to 19',h=>h>14&&h<20],['C flight','20 to 24',h=>h>19&&h<25],['D flight','25 and up',h=>h>24]];
+ return`<label for="rs">Round</label><select id="rs" data-c="r">${p.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(md(E(x).d)+', '+E(x).c)}</option>`).join('')}</select><div class="two" style="margin-top:24px">${F.map(([t,d,f])=>`<section><h2>${t}</h2><p class="dim sm">Handicap ${d}</p><table><thead><tr><th>Golfer</th><th class="n">Hcp</th><th class="n">Gross</th><th class="n">Net</th></tr></thead><tbody>${a.filter(x=>x.h!=null&&f(x.h)).sort((x,y)=>x.g-x.h-(y.g-y.h)).map((x,i)=>`<tr><td>${i?nm(x.id):'<b class="in">'+nm(x.id)+'</b>'}</td><td class="n">${x.h}</td><td class="n">${x.g}</td><td class="n"><b>${x.g-x.h}</b></td></tr>`).join('')||'<tr><td colspan="4">No golfers</td></tr>'}</tbody></table></section>`).join('')}</div>`},
+s_hc(){return`<label for="q">Find a golfer</label><input id="q" data-q="hc" placeholder="Name"><div id="ql" style="margin-top:12px">${hlist('')}</div>`},
+club(){return`${top('Club')}<div class="w"><div class="two" style="margin-top:26px"><section><h2>Call us</h2><table><tbody>${[['Richie Dietrich','843-347-4705'],['Jerry Jones','845-661-3387'],['Fred Labar','570-234-5399']].map(([a,b])=>`<tr><td>${a}</td><td class="n"><a href="tel:${b}">${b}</a></td></tr>`).join('')}</tbody></table></section><section><h2>Dues and fees</h2><table><tbody><tr><td>Yearly dues</td><td class="n">$25</td></tr><tr><td>Hole in one insurance</td><td class="n">$5</td></tr><tr><td>No show without notice</td><td class="n">$5</td></tr><tr><td>You cancel and we play</td><td class="n">$5</td></tr></tbody></table></section></div>
+ <div class="two" style="margin-top:36px"><section class="rules"><h2>On the course</h2><ul><li>Hurricane rules: the ball may be moved one club length anywhere not by stakes (red, yellow or white).</li><li>By a hazard, you may drop one club length outside the boundary.</li><li>Unplayable lie: one stroke penalty, no loss of distance.</li><li>Roots: free drop of one club length.</li><li>Free lift from traps with water.</li><li>In traps, you can only move the ball for an unplayable lie, with a one stroke penalty.</li><li>All other USGA rules apply.</li></ul></section><section class="rules"><h2>Before you play</h2><ul><li>Answer In or Out at least 5 days ahead. The course needs our count.</li><li>You can play with your own foursome when it's possible.</li><li>Show up unless the course closes or we tell you it's canceled.</li><li>Check this site Sunday or Wednesday evening, and before you leave for golf.</li><li>Weather concern? Check with the course before you cancel.</li><li>Put full names and handicaps on the scorecard, and write clearly.</li><li>You get a handicap after 5 rounds.</li></ul></section></div></div>`},
+join(){const q=(S.req||[]).find(x=>x.id===S.mine);return`${top('Join the group')}<div class="w"><div class="two" style="margin-top:26px"><section>${q?`<h2>Thanks, ${esc(q.name)}</h2><p style="margin-block:8px 16px">Your request is with the organizers. Once they approve it, your name is on the list and you can sign up for rounds.</p><p class="dim">To try the next step in this prototype, open the <a href="#organizer">Organizer desk</a>, tap Golfers, then Approve.</p>`:`<h2>Tell us who you are</h2><form id="jf" style="margin-top:12px"><label>Full name<input id="jn" required autocomplete="name"></label><label>Phone<input id="jp" type="tel" required autocomplete="tel"></label><label>Email<input id="jm" type="email" required autocomplete="email"></label><label>Handicap, if you have one<input id="jh" inputmode="decimal"></label><button class="go">Send my request</button></form>`}</section><section><h2>How it works</h2><ol class="steps"><li>Send your request. An organizer approves it.</li><li>Pick your name on the Play page and tap <b>I'm In</b> for a round.</li><li>After 5 rounds you get a group handicap.</li></ol><h2>What it costs</h2><table><tbody><tr><td>Yearly dues</td><td class="n">$25</td></tr><tr><td>Hole in one insurance</td><td class="n">$5</td></tr><tr><td>Golf</td><td class="n">Price shown on each round</td></tr></tbody></table><p style="margin-top:14px">Rather talk first? Call Richie at <a href="tel:843-347-4705">843-347-4705</a>.</p></section></div></div>`},
+desk(){const w=(S.req||[]).length,T={signups:'Sign-ups',tee:'Tee sheet',scores:'Enter scores',golfers:'Golfers'+(w?' ('+w+' new)':''),dues:'Dues',sched:'Schedule'};return`<div class="band"><div class="w"><h1>Organizer desk</h1><p class="dim">On the real site, only the organizers can open this page.</p><div class="tabs" style="margin-bottom:0">${Object.entries(T).map(([k,v])=>`<button data-a="set" data-k="d" data-x="${k}" aria-pressed="${U.d===k}">${v}</button>`).join('')}</div></div></div><div class="w">${this['d_'+U.d]()}</div>`},
+pick(){const n=next().filter(e=>e.c),e=n.find(x=>x.id===U.e)||n[0];return[e,`<label for="es">Round</label><select id="es" data-c="e">${n.map(x=>`<option value="${x.id}" ${x===e?'selected':''}>${esc(md(x.d)+', '+x.c)}</option>`).join('')}</select>`]},
+d_signups(){const[e,p]=this.pick(),o=ev(e),s=split(e),no=S.mem.filter(m=>!stat(e,m.id));
+ return`${p}<div class="four"><div><b class="in">${s.c}</b>playing of ${e.n}</div><div><b>${s.wait.length}</b>waiting</div><div><b>${o.out.length}</b>out</div><div><b class="out">${no.length}</b>no answer</div></div><div class="row"><button data-a="copy" data-x="${e.id}">Copy emails of no answers</button><button class="stop" data-a="shut" data-x="${e.id}">${o.shut?'Reopen this round':'Course closed'}</button></div>
+ <div class="two" style="margin-top:28px"><section><h2>No answer yet</h2><p class="dim sm">Someone called? Tap In or Out for them.</p>${no.map(m=>`<div class="p"><span>${esc(m.name)}</span><button class="go" data-a="in" data-x="${e.id}" data-m="${m.id}">In</button><button data-a="out" data-x="${e.id}" data-m="${m.id}">Out</button></div>`).join('')||'<p>Everyone has answered.</p>'}</section><section>${s.wait.length?`<h2>Waitlist</h2><p class="dim sm">Moves up by itself when someone drops out.</p>${s.wait.map(([id])=>`<div class="p"><span>${nm(id)}</span><button data-a="out" data-x="${e.id}" data-m="${id}">Take off</button></div>`).join('')}<br>`:''}<h2>Playing</h2><p class="dim sm">Taking someone off opens the spot.</p>${s.go.map(([id,g])=>`<div class="p"><span>${nm(id)}${g?' +'+g:''}</span><button data-a="out" data-x="${e.id}" data-m="${id}">Take off</button></div>`).join('')}</section></div>`},
+d_tee(){const[e,p]=this.pick(),o=ev(e),t=sheet(e);return`${p}<div class="row" style="margin-block:18px"><button data-a="build" data-x="${e.id}">Group similar handicaps</button><button data-a="build" data-x="${e.id}" data-n="1">Mix handicaps</button><button class="${o.pub?'':'go'}" data-a="pub" data-x="${e.id}">${o.pub?'Take down tee times':'Post tee times'}</button></div><p style="margin-bottom:16px"><b>${o.pub?'Golfers can see this sheet.':'Only you can see this sheet.'}</b> Tap two names to swap them.</p><div class="tee">${t.map((g,i)=>`<section class="g"><h3><span>${slot(e,i)[0]}</span><span>${slot(e,i)[1]}</span></h3>${g.map((x,j)=>`<button data-a="swap" data-x="${e.id}" data-n="${i}-${j}" aria-pressed="${U.sw===i+'-'+j}">${x?`<span>${tn(x)}</span><span class="num">${th(x)}</span>`:'<span class="dim">Open</span>'}</button>`).join('')}</section>`).join('')}</div>`},
+d_scores(){const p=S.evs.filter(e=>over(e)&&e.c&&(S.sc[e.id]||S.ev[e.id])).sort((a,b)=>a.d<b.d?1:-1),e=p.find(x=>x.id===U.p)||p[0];if(!e)return'<p>No finished rounds yet.</p>';const done=S.sc[e.id],d=S.dr[e.id]||done||{},ids=[...new Set([...Object.keys(done||{}),...split(e).go.map(x=>x[0]).filter(()=>!done)])].sort((a,b)=>nm(a)<nm(b)?-1:1);
+ return`<label for="ps">Round</label><select id="ps" data-c="p">${p.map(x=>`<option value="${x.id}" ${x===e?'selected':''}>${esc(md(x.d)+', '+x.c+(S.sc[x.id]?' (posted)':' (needs scores)'))}</option>`).join('')}</select><p style="margin-block:16px">Type the gross score. Net, flights, results and handicaps work themselves out. Leave it blank for anyone who didn't finish.</p><div class="row"><button class="go" data-a="post" data-x="${e.id}">${done?'Save changes':'Post scores'}</button><span id="left">${ids.filter(i=>!d[i]).length} blank</span></div><table style="max-width:640px;margin-top:16px"><thead><tr><th>Golfer</th><th class="n">Hcp</th><th class="n">Gross</th><th class="n">Net</th></tr></thead><tbody>${ids.map(id=>{const h=hcp(id,e.d);return`<tr><td>${nm(id)}</td><td class="n">${h??'New'}</td><td class="n"><input id="g-${id}" inputmode="numeric" maxlength="3" data-g="${id}" data-e="${e.id}" data-h="${h??''}" value="${esc(d[id]||'')}" aria-label="Gross score for ${nm(id)}"></td><td class="n" id="n-${id}">${d[id]&&h!=null?d[id]-h:''}</td></tr>`}).join('')}</tbody></table>`},
+d_golfers(){const m=M(U.g)||{},w=S.req||[];return`${w.length?`<section style="margin-bottom:28px"><h2>Wants to join</h2>${w.map(x=>`<div class="p" style="flex-wrap:wrap"><span><b>${esc(x.name)}</b><br><span class="dim sm">${esc(x.phone)}, ${esc(x.email)}${x.h!=null?', handicap '+esc(x.h):''}</span></span><button class="go" data-a="yes" data-x="${x.id}">Approve</button><button data-a="no" data-x="${x.id}">Decline</button></div>`).join('')}</section>`:''}<form id="gf" data-id="${esc(m.id||'')}"><h3 style="grid-column:1/-1">${m.id?'Edit golfer':'Add a golfer'}</h3><label>Name<input id="gn" required value="${esc(m.name)}"></label><label>Email<input id="gm" type="email" value="${esc(m.email)}"></label><label>Phone<input id="gp" value="${esc(m.phone)}"></label><label>Starting handicap<input id="gh" inputmode="decimal" value="${esc(m.h)}"></label><button class="go">${m.id?'Save':'Add golfer'}</button>${m.id?'<button type="button" data-a="gx">Cancel</button><button type="button" class="stop" data-a="gd">Remove</button>':''}</form><label for="q">${S.mem.length} golfers on file</label><input id="q" data-q="gl" placeholder="Find a name"><div id="ql" style="margin-top:12px">${glist('')}</div>`},
+d_dues(){const y=U.y||season(),all=S.mem.map(m=>due(m.id,y)),n=all.filter(p=>p.d).length,h=all.filter(p=>p.h).length;return`<label for="ys">Year</label><select id="ys" data-c="y">${Object.keys(S.dues).sort().reverse().map(k=>`<option ${k===y?'selected':''}>${k}</option>`).join('')}</select><div class="four"><div><b class="in">${n}</b>paid of ${S.mem.length}</div><div><b class="out">${S.mem.length-n}</b>not paid</div><div><b>${h}</b>hole in one insurance</div><div><b>$${(n*25+h*5).toLocaleString('en-US')}</b>collected</div></div><p>When someone hands you their money, tap the button by their name. It turns green and saves today's date.</p><div class="tabs" style="margin-block:16px">${['All','Not paid','Paid'].map(f=>`<button data-a="set" data-k="df" data-x="${f}" aria-pressed="${(U.df||'All')===f}">${f}</button>`).join('')}<button data-a="nag">Copy emails of not paid</button></div><label for="q">Find a golfer</label><input id="q" data-q="du" placeholder="Name" value="${esc(U.dq)}"><div id="ql" style="margin-top:12px">${dlist(U.dq)}</div>`},
+d_sched(){const e=E(U.x)||{};return`<form id="sf" data-id="${esc(e.id||'')}"><h3 style="grid-column:1/-1">${e.id?'Edit '+md(e.d):'Add a round'}</h3><label>Date<input id="sd" type="date" required value="${e.d||''}"></label><label>Course<input id="sc" list="cl" value="${esc(e.c)}"><datalist id="cl">${[...new Set(S.evs.map(x=>x.c))].filter(Boolean).sort().map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label><label>First tee time<input id="st" type="time" value="${e.t?e.t.padStart(5,'0'):''}"></label><label>Start<select id="sk1">${Object.entries(START).map(([k,v])=>`<option value="${k}" ${e.k===k?'selected':''}>${v}</option>`).join('')}</select></label><label>Player limit<input id="sn" type="number" min="1" required value="${e.n||68}"></label><label>Price<input id="sp" inputmode="decimal" value="${esc(e.p)}"></label><button class="go">${e.id?'Save':'Add round'}</button>${e.id?'<button type="button" data-a="sx">Cancel</button>':''}</form><p>Enter a round once and its sign-up, limit, waitlist and tee sheet are ready.</p><p class="dim">The current 2027 picture has no rounds from Apr 22 to May 3 or Aug 26 to Sep 6, so they still need adding.</p><table style="margin-top:16px"><thead><tr><th>Date</th><th>Course</th><th class="n">Limit</th><th></th></tr></thead><tbody>${next().map(x=>`<tr><td>${day(x.d).slice(0,3)} ${md(x.d)}</td><td>${x.c?esc(x.c)+`<br><span class="dim sm">${clock(x.t)}${x.p?', $'+esc(x.p):''}</span>`:'<b class="out">Needs a course</b>'}</td><td class="n">${x.n}</td><td class="n"><button data-a="se" data-x="${x.id}" aria-label="Edit ${md(x.d)}">Edit</button></td></tr>`).join('')}</tbody></table>`}
+};
+// dues: S.dues[year][golfer] = {d: date dues paid, h: date hole in one paid}
+const season=()=>{const n=new Date();return String(n.getFullYear()+(n.getMonth()>10?1:0))},due=(id,y=season())=>S.dues?.[y]?.[id]||{};
+const seedDues=()=>{const y=season(),o={};S.dues={[y-1]:{},[y]:o};S.mem.forEach((m,i)=>{if(!/^m\d+$/.test(m.id))return;S.dues[y-1][m.id]={d:(y-1)+'-01-'+String(4+i%24).padStart(2,'0'),h:rnd(m.id+'h')<.8?(y-1)+'-01-'+String(4+i%24).padStart(2,'0'):''};if(i&&rnd(m.id+'due')<.45)o[m.id]={d:(y-1)+'-12-'+String(3+i%25).padStart(2,'0'),h:rnd(m.id+'h')<.8?(y-1)+'-12-'+String(3+i%25).padStart(2,'0'):''}})};
+const badge=(id,y=season())=>due(id,y).d?`<span class="paid">✓ ${y} dues paid</span>`:`<span class="owe">${y} dues not paid</span>`;
+const dlist=(q='')=>{const y=U.y||season(),a=found(q).filter(m=>U.df==='Paid'?due(m.id,y).d:U.df==='Not paid'?!due(m.id,y).d:1);return a.map(m=>{const p=due(m.id,y);return`<div class="p dues"><span><b>${esc(m.name)}</b><br><span class="dim sm">${p.d?'Paid '+md(p.d):'Not paid'}</span></span><button data-a="pay" data-x="${m.id}" data-n="d" class="${p.d?'go':''}" aria-pressed="${!!p.d}">${p.d?'✓ ':''}Dues $25</button><button data-a="pay" data-x="${m.id}" data-n="h" class="${p.h?'go':''}" aria-pressed="${!!p.h}">${p.h?'✓ ':''}Hole in one $5</button></div>`}).join('')||'<p>No golfers here.</p>'};
+const found=q=>S.mem.filter(m=>m.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name<b.name?-1:1);
+const hlist=q=>`<table><thead><tr><th>Golfer</th><th class="n">Index</th><th class="n">Plays as</th><th class="n">Rounds</th></tr></thead><tbody>${found(q).map(m=>`<tr><td>${esc(m.name)}</td><td class="n">${idx(m.id)??'New'}</td><td class="n">${hcp(m.id)??'–'}</td><td class="n">${rounds(m.id).length}</td></tr>`).join('')}</tbody></table>`;
+const glist=q=>`<table><thead><tr><th>Golfer</th><th class="n">Index</th><th class="n">Rounds</th><th></th></tr></thead><tbody>${found(q).map(m=>`<tr><td>${esc(m.name)}<br><span class="dim sm" style="overflow-wrap:anywhere">${esc(m.phone)}</span><br>${badge(m.id)}</td><td class="n">${idx(m.id)??'New'}</td><td class="n">${rounds(m.id).length}</td><td class="n"><button data-a="ge" data-x="${m.id}" aria-label="Edit ${esc(m.name)}">Edit</button></td></tr>`).join('')}</tbody></table>`;
+const plist=()=>$('plist').innerHTML=found($('wq').value).slice(0,40).map(m=>`<button data-a="iam" data-x="${m.id}">${esc(m.name)}</button>`).join('')||'<p>No match. New golfers can join below.</p>';
+
+const R={'':'play',play:'play','tee-times':'tee',scores:'scores',club:'club',join:'join',organizer:'desk'};
+function save(){try{localStorage.setItem('goofers1',JSON.stringify(S))}catch{}}
+function draw(top){const h=location.hash.slice(1),v=R[h]||'play',f=document.activeElement?.id;$('main').innerHTML=V[v]();document.querySelectorAll('#nav a').forEach(a=>R[a.hash.slice(1)]===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const c=next().slice(0,2).find(e=>ev(e).shut);$('shut').innerHTML=c?`<div class="w">${esc(c.c)} is closed ${esc(full(c.d))}. No golf that day.</div>`:'';if(f&&$(f))$(f).focus({preventScroll:true});if(top)scrollTo(0,0);save()}
+function toast(t,u){$('toast').innerHTML=`<span>${esc(t)}</span>${u?'<button data-a="undo">Undo</button>':''}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
+const A={
+ set(b){U[b.dataset.k]=b.dataset.x;U.sw=null},more(){U.n+=12},who(){$('wq').value='';plist();$('who').showModal();return 1},iam(b){S.me=b.dataset.x;$('who').close()},
+ in(b,e){const id=b.dataset.m||S.me,o=ev(e);if(o.in.some(x=>x[0]===id))return;o.out=o.out.filter(x=>x!==id);o.in.push([id,0]);toast((b.dataset.m?M(id).name+' is ':"You're ")+(stat(e,id)==='wait'?'on the waitlist for ':'in for ')+e.c+', '+md(e.d),1)},
+ out(b,e){const id=b.dataset.m||S.me,o=ev(e),w=split(e).wait[0];if(o.out.includes(id))return;o.in=o.in.filter(x=>x[0]!==id);o.out.push(id);const up=w&&w[0]!==id&&stat(e,w[0])==='in'?'. '+M(w[0]).name+' moves up':'';toast((b.dataset.m?M(id).name+' is':"You're")+' out for '+e.c+', '+md(e.d)+up,1)},
+ guest(b,e){const x=ev(e).in.find(x=>x[0]===S.me);if(x)x[1]=Math.max(0,Math.min(3,x[1]+ +b.dataset.n))},
+ shut(b,e){const o=ev(e);o.shut=!o.shut;toast(o.shut?'Red banner is up on every page':'Round is back on',1)},
+ pay(b){const y=U.y||season(),id=b.dataset.x,k=b.dataset.n,p=(S.dues[y][id]=S.dues[y][id]||{});p[k]=p[k]?'':key(new Date());toast(M(id).name+(k==='d'?"'s "+y+' dues ':"'s hole in one insurance ")+(p[k]?'marked paid':'marked not paid'),1)},
+ nag(){const m=S.mem.filter(m=>!due(m.id,U.y||season()).d&&m.email).map(m=>m.email);navigator.clipboard.writeText(m.join(', ')).then(()=>toast(m.length+' emails copied. Paste them into the Bcc line.'),()=>toast('Copy was blocked by the browser'));return 1},
+ copy(b,e){const m=S.mem.filter(m=>!stat(e,m.id)&&m.email).map(m=>m.email);navigator.clipboard.writeText(m.join(', ')).then(()=>toast(m.length+' emails copied. Paste them into the Bcc line.'),()=>toast('Copy was blocked by the browser'));return 1},
+ build(b,e){ev(e).tee=build(e,!!b.dataset.n);U.sw=null;toast('New foursomes made',1)},pub(b,e){const o=ev(e);o.pub=!o.pub;toast(o.pub?'Tee times are posted':'Tee times taken down',1)},
+ swap(b,e){const n=b.dataset.n;if(!U.sw){U.sw=n;return}const t=ev(e).tee,[a,c]=U.sw.split('-'),[d,f]=n.split('-');[t[a][c],t[d][f]]=[t[d][f],t[a][c]];U.sw=null},
+ post(b,e){const d=S.dr[e.id]||{...S.sc[e.id]},o={};for(const k in d)if(d[k]>=55&&d[k]<=180)o[k]=d[k];if(!Object.keys(o).length){toast('Type at least one score first');return 1}S.sc[e.id]=o;delete S.dr[e.id];U.r=e.id;toast(Object.keys(o).length+' scores posted. Handicaps are updated.',1)},
+ yes(b){const x=S.req.find(q=>q.id===b.dataset.x);S.req=S.req.filter(q=>q!==x);S.mem.push(x);if(S.mine===x.id){S.me=x.id;S.mine=null}toast(x.name+' is a member and can sign up now',1)},no(b){const x=S.req.find(q=>q.id===b.dataset.x);S.req=S.req.filter(q=>q!==x);if(S.mine===x.id)S.mine=null;toast(x.name+' declined',1)},
+ ge(b){U.g=b.dataset.x;scrollTo(0,0)},gx(){U.g=null},gd(){const n=M(U.g).name;if(S.me===U.g)S.me=S.mem.find(m=>m.id!==U.g)?.id;S.mem=S.mem.filter(m=>m.id!==U.g);U.g=null;toast(n+' removed',1)},
+ se(b){U.x=b.dataset.x;scrollTo(0,0)},sx(){U.x=null},undo(){if(undo)S=JSON.parse(undo);undo=null;$('toast').hidden=true},reset(){S=seed();seedDues();U={s:'me',d:'signups',f:'All',n:8};toast('Samples are back to the start',1)}
+};
+document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(!b){if(x.target===$('who'))$('who').close();return}const a=b.dataset.a,was=JSON.stringify(S);if(!A[a](b,E(b.dataset.x)))draw();if(['in','out','shut','build','pub','post','gd','yes','no','pay','reset'].includes(a))undo=was});
+document.addEventListener('change',x=>{const k=x.target.dataset.c;if(k){U[k]=x.target.value;U.sw=null;draw()}});
+document.addEventListener('input',x=>{const t=x.target;if(t.id==='wq')plist();if(t.dataset.q)$('ql').innerHTML=(t.dataset.q==='hc'?hlist:t.dataset.q==='du'?(U.dq=t.value,dlist):glist)(t.value);
+ if(t.dataset.g){t.value=t.value.replace(/\D/g,'');const e=t.dataset.e,d=S.dr[e]=S.dr[e]||{...S.sc[e]},v=+t.value;if(v)d[t.dataset.g]=v;else delete d[t.dataset.g];$('n-'+t.dataset.g).textContent=v>54&&t.dataset.h!==''?v-t.dataset.h:'';$('left').textContent=[...document.querySelectorAll('[data-g]')].filter(i=>!i.value).length+' blank';save()}});
+document.addEventListener('submit',x=>{x.preventDefault();const id=x.target.dataset.id,was=JSON.stringify(S);
+ if(x.target.id==='jf'){const n=$('jn').value.trim(),h=parseFloat($('jh').value),d=S.mem.some(m=>m.name.toLowerCase()===n.toLowerCase());if(!n)return;if(d){toast(n+' is already on the list. Pick your name on the Play page.');return}S.mine='j'+Date.now();(S.req=S.req||[]).push({id:S.mine,name:n,email:$('jm').value.trim(),phone:$('jp').value.trim(),h:isNaN(h)?null:h});toast('Request sent to the organizers',1);scrollTo(0,0)}
+ if(x.target.id==='gf'){const n=$('gn').value.trim(),h=parseFloat($('gh').value);if(!n)return;const o={name:n,email:$('gm').value.trim(),phone:$('gp').value.trim(),h:isNaN(h)?null:h};if(id)Object.assign(M(id),o);else S.mem.push({id:'n'+Date.now(),...o});U.g=null;toast(n+(id?' saved':' added'),1)}
+ if(x.target.id==='sf'){const o={d:$('sd').value,c:$('sc').value.trim(),t:$('st').value,k:$('sk1').value,n:+$('sn').value,p:$('sp').value.trim()};if(id){if(ev(E(id)).tee&&E(id).k!==o.k)ev(E(id)).tee=null;Object.assign(E(id),o)}else{const k='r'+Date.now();S.evs.push({id:k,note:'',...o});S.ev[k]={in:[],out:[]}}U.x=null;toast((o.c||'Round')+', '+md(o.d)+(id?' saved':' added. Sign-up is open.'),1)}
+ undo=was;draw()});
+addEventListener('hashchange',()=>{if($('who').open)$('who').close();draw(1)});
+const h=self.claude?.hot;h?.snapshot?.(()=>({S,U}));
+function start(d){if(d?.S){S=d.S;U=d.U}else try{S=JSON.parse(localStorage.getItem('goofers1'))}catch{}if(!S?.mem)S=seed();if(!S.dues)seedDues();S.dues[season()]??={};draw()}
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
